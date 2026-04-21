@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulatory Framework & Compliance</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            darkPurple: '#532A8C',
+                            midPurple: '#9D8ABB',
+                            lightPurple: '#C3ACE8',
+                            green: '#7ABF49',
+                            lightGreen: '#96BF78',
+                            lightGray: '#F2F2F2'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth transitions */
+        .fade-enter {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .fade-enter-active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 300ms ease-out, transform 300ms ease-out;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    </style>
+</head>
+<body class="bg-brand-lightGray min-h-screen text-gray-800 font-sans p-4 md:p-6 text-sm md:text-base">
+
+    <div class="max-w-5xl mx-auto space-y-6">
+        
+        <!-- Header Section -->
+        <header class="bg-white rounded-2xl shadow-sm p-5 md:p-6 border-t-8 border-brand-darkPurple">
+            <div class="flex items-start md:items-center gap-3 mb-3">
+                <div class="bg-brand-lightPurple/30 p-2.5 rounded-lg text-brand-darkPurple">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-brand-darkPurple tracking-tight">Regulatory Framework & Compliance</h1>
+                </div>
+            </div>
+            <p class="text-base text-gray-600 mt-2">
+                Dental practices in Australia must follow a risk-based approach to infection prevention and control (IPC). Compliance is monitored and guided by the key bodies and standards below.
+            </p>
+        </header>
+
+        <!-- Interactive Section -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            
+            <!-- Sidebar / Cards -->
+            <div class="md:col-span-5 space-y-3" id="cards-container">
+                <!-- Cards injected via JS -->
+            </div>
+
+            <!-- Content Display Area -->
+            <div class="md:col-span-7">
+                <div class="bg-white rounded-2xl shadow-lg border border-brand-lightPurple/30 p-5 md:p-8 h-full relative overflow-hidden flex flex-col" id="details-container">
+                    <!-- Default State -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-brand-lightPurple/10" id="empty-state">
+                        <i data-lucide="hand-pointing" class="w-12 h-12 text-brand-midPurple mb-3 animate-bounce"></i>
+                        <h3 class="text-lg font-semibold text-brand-darkPurple">Select a Standard</h3>
+                        <p class="text-sm text-gray-500 mt-2">Click on any of the regulatory bodies or standards on the left to view their detailed requirements and roles.</p>
+                    </div>
+                    
+                    <!-- Content State -->
+                    <div id="content-state" class="hidden">
+                        <div class="flex items-center gap-3 mb-5 pb-5 border-b border-gray-100">
+                            <div id="content-icon-wrapper" class="p-2.5 rounded-xl bg-brand-green/20 text-brand-green">
+                                <i id="content-icon" data-lucide="info" class="w-6 h-6"></i>
+                            </div>
+                            <h2 id="content-title" class="text-xl font-bold text-brand-darkPurple">Title</h2>
+                        </div>
+                        <div id="content-body" class="prose prose-purple prose-sm md:prose-base max-w-none text-gray-700 space-y-4">
+                            <!-- Dynamic Content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Summary Alert -->
+        <div class="bg-brand-green rounded-2xl shadow-xl overflow-hidden mt-6 transform transition hover:scale-[1.01] duration-300">
+            <div class="flex flex-col md:flex-row">
+                <div class="bg-brand-darkPurple text-white p-5 md:p-6 flex items-center justify-center md:w-1/3">
+                    <div class="text-center">
+                        <i data-lucide="alert-circle" class="w-10 h-10 mx-auto mb-2 text-brand-lightPurple"></i>
+                        <h2 class="text-xl font-bold">Key Summary for Staff</h2>
+                    </div>
+                </div>
+                <div class="p-5 md:p-6 md:w-2/3 flex items-center bg-white border-l-8 border-brand-green text-gray-800 text-base leading-relaxed">
+                    <p>
+                        Modern IPC compliance is about <strong>risk assessment</strong>. Instead of just following a checklist, the practice must demonstrate they have assessed the risks of every procedure and applied the relevant standard (Standard vs. Transmission-Based) accordingly.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Data for the interactive framework
+        const frameworkData = [
+            {
+                id: 'dba',
+                title: 'Dental Board of Australia (DBA)',
+                shortTitle: 'DBA',
+                icon: 'gavel',
+                summary: 'Non-prescriptive, risk-based model',
+                color: 'text-brand-darkPurple',
+                bg: 'bg-brand-darkPurple',
+                body: `
+                    <p>The DBA no longer publishes its own separate IPC "Guidelines." As of July 2022, they moved to a non-prescriptive, risk-based model.</p>
+                    
+                    <div class="bg-brand-lightPurple/10 p-4 rounded-xl border border-brand-lightPurple/30">
+                        <h4 class="font-bold text-brand-darkPurple mb-1.5 flex items-center gap-2">
+                            <i data-lucide="target" class="w-4 h-4"></i> Role
+                        </h4>
+                        <p>The Board sets the Code of Conduct and expects practitioners to maintain "best practice" standards.</p>
+                    </div>
+
+                    <div class="bg-brand-lightPurple/10 p-4 rounded-xl border border-brand-lightPurple/30">
+                        <h4 class="font-bold text-brand-darkPurple mb-1.5 flex items-center gap-2">
+                            <i data-lucide="clipboard-check" class="w-4 h-4"></i> Requirements
+                        </h4>
+                        <p>Practitioners must use the Board’s Self-Reflective Tool and Fact Sheets to ensure their practice meets national clinical standards.</p>
+                    </div>
+                `
+            },
+            {
+                id: 'nhmrc',
+                title: 'NHMRC & The Commission',
+                shortTitle: 'NHMRC & ACSQHC',
+                icon: 'stethoscope',
+                summary: 'The primary clinical authority',
+                color: 'text-brand-midPurple',
+                bg: 'bg-brand-midPurple',
+                body: `
+                    <p>The primary clinical authority is the <strong>NHMRC Australian Guidelines for the Prevention and Control of Infection in Healthcare</strong> (developed in partnership with the ACSQHC).</p>
+                    
+                    <div class="bg-brand-lightGray p-4 rounded-xl border-l-4 border-brand-midPurple">
+                        <h4 class="font-bold text-gray-800 mb-1">Status</h4>
+                        <p>These are the "gold standard" evidence-based clinical guidelines used across all Australian healthcare settings, including dentistry.</p>
+                    </div>
+
+                    <div class="bg-brand-lightGreen/20 p-4 rounded-xl border-l-4 border-brand-green mt-3">
+                        <h4 class="font-bold text-gray-800 mb-1 flex items-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-4 h-4 text-brand-green"></i> 2024/25 Updates
+                        </h4>
+                        <p>Recent updates include enhanced guidance on <strong>Aerosol-Generating Procedures (AGPs)</strong> and the use of <strong>Particulate Filtration Respirators (PFRs)</strong> like P2/N95 masks.</p>
+                    </div>
+                `
+            },
+            {
+                id: 'as5369',
+                title: 'New Standard: AS 5369:2023',
+                shortTitle: 'AS 5369:2023',
+                icon: 'file-cog',
+                summary: 'Supersedes AS/NZS 4815 and 4187',
+                color: 'text-brand-green',
+                bg: 'bg-brand-green',
+                body: `
+                    <div class="bg-yellow-50 text-yellow-800 p-3 rounded-xl mb-4 flex items-start gap-2 border border-yellow-200">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5 text-yellow-600"></i>
+                        <p><strong>Note for Dental Assistants:</strong> This is the most significant change to be aware of.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-3">
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                            <h4 class="font-bold text-brand-darkPurple mb-1.5 flex items-center gap-2">
+                                <i data-lucide="combine" class="w-4 h-4 text-brand-midPurple"></i> Consolidation
+                            </h4>
+                            <p>The previous standards for office-based practices (AS/NZS 4815) and hospitals (AS/NZS 4187) have been completely superseded by AS 5369:2023.</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                            <h4 class="font-bold text-brand-darkPurple mb-1.5 flex items-center gap-2">
+                                <i data-lucide="scan-line" class="w-4 h-4 text-brand-midPurple"></i> Scope
+                            </h4>
+                            <p>This single standard now covers the reprocessing of reusable medical devices in all health facilities. It introduces stricter requirements for <strong>traceability</strong> and <strong>validation</strong> of sterilization cycles.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'ada',
+                title: 'Australian Dental Association',
+                shortTitle: 'ADA',
+                icon: 'book-open',
+                summary: 'Practical clinical protocols',
+                color: 'text-brand-lightGreen',
+                bg: 'bg-brand-lightGreen',
+                body: `
+                    <p>The ADA provides the practical <strong>"how-to"</strong> for dental teams.</p>
+                    
+                    <div class="mt-4 flex flex-col md:flex-row gap-4 items-center bg-brand-lightPurple/10 p-4 rounded-xl border border-brand-lightPurple/30">
+                        <div class="bg-white p-3 rounded-full shadow-md text-brand-darkPurple shrink-0">
+                            <i data-lucide="book-marked" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-darkPurple text-lg mb-1">The ADA Guidelines for Infection Prevention and Control</h4>
+                            <p class="text-sm text-gray-500 font-semibold mb-1">Currently 5th Amended Edition</p>
+                            <p class="text-gray-700">This resource translates the complex NHMRC and AS 5369 standards into specific, actionable dental clinical protocols.</p>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // Initialize UI
+        document.addEventListener('DOMContentLoaded', () => {
+            const cardsContainer = document.getElementById('cards-container');
+            
+            // Render Cards
+            frameworkData.forEach((item, index) => {
+                const card = document.createElement('button');
+                card.className = `w-full text-left bg-white p-4 rounded-xl shadow-sm border-2 border-transparent hover:border-brand-lightPurple hover:shadow-md transition-all duration-200 group flex items-center gap-3`;
+                card.id = `card-${item.id}`;
+                card.onclick = () => selectCard(item.id);
+                
+                card.innerHTML = `
+                    <div class="p-2.5 rounded-lg ${item.bg} text-white shadow-sm group-hover:scale-110 transition-transform duration-200">
+                        <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-base group-hover:text-brand-darkPurple transition-colors">${item.shortTitle}</h3>
+                        <p class="text-xs text-gray-500">${item.summary}</p>
+                    </div>
+                `;
+                cardsContainer.appendChild(card);
+            });
+
+            // Initialize icons
+            lucide.createIcons();
+        });
+
+        // Handle Selection
+        function selectCard(id) {
+            const selectedData = frameworkData.find(item => item.id === id);
+            if (!selectedData) return;
+
+            // Update Card Styles (Active state)
+            frameworkData.forEach(item => {
+                const card = document.getElementById(`card-${item.id}`);
+                if (item.id === id) {
+                    card.classList.add('border-brand-darkPurple', 'bg-brand-lightGray');
+                    card.classList.remove('border-transparent', 'bg-white');
+                } else {
+                    card.classList.remove('border-brand-darkPurple', 'bg-brand-lightGray');
+                    card.classList.add('border-transparent', 'bg-white');
+                }
+            });
+
+            // Update Content Area
+            const emptyState = document.getElementById('empty-state');
+            const contentState = document.getElementById('content-state');
+            const detailsContainer = document.getElementById('details-container');
+            
+            // Hide empty state
+            emptyState.style.display = 'none';
+            
+            // Prep transition
+            contentState.classList.remove('hidden');
+            contentState.classList.remove('fade-enter-active');
+            contentState.classList.add('fade-enter');
+            
+            // Update Data
+            document.getElementById('content-title').textContent = selectedData.title;
+            document.getElementById('content-body').innerHTML = selectedData.body;
+            
+            const iconWrapper = document.getElementById('content-icon-wrapper');
+            iconWrapper.className = `p-2.5 rounded-xl text-white ${selectedData.bg} shadow-md`;
+            iconWrapper.innerHTML = `<i data-lucide="${selectedData.icon}" class="w-6 h-6"></i>`;
+            
+            // Re-init lucide icons for newly injected HTML
+            lucide.createIcons();
+
+            // Trigger animation frame for transition and mobile scroll
+            requestAnimationFrame(() => {
+                contentState.classList.remove('fade-enter');
+                contentState.classList.add('fade-enter-active');
+                
+                // On mobile devices (stacked layout), smoothly scroll down to the content
+                if (window.innerWidth < 768) {
+                    setTimeout(() => {
+                        detailsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 100);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
